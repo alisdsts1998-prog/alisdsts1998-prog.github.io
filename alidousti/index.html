@@ -1227,6 +1227,337 @@
         gap: 10px;
       }
 
+      /* ================= پاپ‌آپ مقاله کیس‌استادی Snif ================= */
+      .snif-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(20, 22, 26, 0.62);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+
+      .snif-modal-backdrop.is-open {
+        display: flex;
+        animation: fadeSlide 0.25s ease forwards;
+      }
+
+      .snif-modal-card {
+        width: min(860px, 100%);
+        max-height: 88vh;
+        background: var(--sheet-bg);
+        color: var(--ink-body);
+        border: 1px solid var(--border-mid);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lift);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        direction: ltr;
+        text-align: left;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Vazirmatn",
+          sans-serif;
+      }
+
+      .snif-modal-header {
+        padding: 14px 24px;
+        background: var(--card-soft);
+        border-bottom: 1px solid var(--border-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-shrink: 0;
+        direction: ltr;
+      }
+
+      .snif-modal-tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--sage);
+        background: var(--card-sage-tint);
+        border: 1px solid var(--border-mid);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+
+      .snif-header-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      /* کلید کشویی شبیه On/Off برای تغییر زبان فارسی و انگلیسی */
+      .snif-lang-toggle {
+        position: relative;
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        width: 98px;
+        height: 32px;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-mid);
+        cursor: pointer;
+        font-family: "Vazirmatn", Tahoma, sans-serif;
+        direction: ltr;
+        user-select: none;
+        transition: border-color 0.2s ease;
+      }
+
+      .snif-lang-toggle:hover {
+        border-color: var(--primary-soft);
+      }
+
+      .snif-lang-thumb {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: calc(50% - 3px);
+        height: calc(100% - 6px);
+        border-radius: 999px;
+        background: var(--btn-sage-bg);
+        transition:
+          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.2s ease;
+        z-index: 1;
+      }
+
+      .snif-lang-toggle.is-fa .snif-lang-thumb {
+        transform: translateX(100%);
+        background: var(--btn-primary-bg);
+      }
+
+      .snif-lang-label {
+        position: relative;
+        z-index: 2;
+        font-size: 12px;
+        font-weight: 800;
+        text-align: center;
+        color: var(--ink-muted);
+        transition: color 0.2s ease;
+        line-height: 1;
+      }
+
+      .snif-lang-toggle:not(.is-fa) .snif-lang-label.en,
+      .snif-lang-toggle.is-fa .snif-lang-label.fa {
+        color: #ffffff;
+      }
+
+      .snif-close-btn {
+        background: var(--card-bg);
+        color: var(--ink-heading);
+        border: 1px solid var(--border-mid);
+        border-radius: 10px;
+        padding: 6px 13px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.2s ease;
+      }
+
+      .snif-close-btn:hover {
+        background: var(--btn-primary-bg);
+        color: #ffffff;
+        border-color: transparent;
+      }
+
+      .snif-modal-body {
+        padding: 28px clamp(20px, 4vw, 40px) 34px;
+        overflow-y: auto;
+        line-height: 1.82;
+        font-size: 15.5px;
+      }
+
+      /* تاکید ملو و ادیتوریال روی کلمات کلیدی (بدون کاشی‌کاری) */
+      .snif-kw {
+        font-weight: 700;
+        color: var(--ink-heading);
+        border-bottom: 1.5px solid var(--sage);
+        padding-bottom: 1px;
+      }
+
+      .snif-article-title {
+        display: block;
+        font-size: clamp(22px, 2.8vw, 29px);
+        font-weight: 800;
+        color: var(--ink-heading);
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .snif-article-title::before {
+        content: none;
+        display: none;
+      }
+
+      .snif-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 13.5px;
+        color: var(--ink-muted);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .snif-disclaimer {
+        background: var(--card-slate-tint);
+        border-left: 4px solid var(--primary);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 13.8px;
+        color: var(--ink-body);
+        margin-bottom: 22px;
+      }
+
+      .snif-modal-body h3 {
+        font-size: 18.5px;
+        font-weight: 800;
+        color: var(--ink-heading);
+        margin: 24px 0 10px;
+        padding-left: 12px;
+        border-left: 4px solid var(--sage);
+      }
+
+      .snif-modal-body p {
+        margin-bottom: 14px;
+        color: var(--ink-body);
+      }
+
+      .snif-table-wrap {
+        overflow-x: auto;
+        margin: 16px 0 20px;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+      }
+
+      .snif-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      .snif-table th {
+        background: var(--card-slate-tint);
+        color: var(--ink-heading);
+        font-weight: 700;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border-mid);
+        text-align: left;
+      }
+
+      .snif-table td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border-light);
+        vertical-align: top;
+      }
+
+      .snif-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .snif-highlight-box {
+        background: var(--card-sage-tint);
+        border: 1px solid var(--border-mid);
+        border-left: 4px solid var(--sage);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin: 16px 0 20px;
+        font-size: 14.5px;
+      }
+
+      .snif-formula {
+        font-weight: 700;
+        color: var(--ink-heading);
+        display: block;
+        margin-top: 6px;
+      }
+
+      .snif-sprint-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .snif-week-card {
+        background: var(--card-soft);
+        border: 1px solid var(--border-light);
+        border-top: 3px solid var(--primary);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 14.2px;
+      }
+
+      .snif-week-card strong {
+        display: block;
+        color: var(--primary);
+        margin-bottom: 5px;
+        font-size: 14.8px;
+      }
+
+      /* نمای خلاصه فارسی (۱/۵ نسخه انگلیسی) */
+      .snif-lang-fa {
+        display: none;
+        direction: rtl;
+        text-align: right;
+        font-family: "Vazirmatn", Tahoma, sans-serif;
+      }
+
+      .snif-modal-card.is-fa .snif-lang-en {
+        display: none;
+      }
+
+      .snif-modal-card.is-fa .snif-lang-fa {
+        display: block;
+      }
+
+      .snif-fa-title {
+        font-size: clamp(20px, 2.3vw, 25px);
+        font-weight: 800;
+        color: var(--ink-heading);
+        line-height: 1.35;
+        margin-bottom: 10px;
+      }
+
+      .snif-fa-note {
+        background: var(--card-slate-tint);
+        border-right: 4px solid var(--primary);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        color: var(--ink-muted);
+        margin-bottom: 18px;
+      }
+
+      .snif-fa-summary {
+        background: var(--card-soft);
+        border: 1px solid var(--border-light);
+        border-right: 4px solid var(--sage);
+        border-radius: 14px;
+        padding: 18px 20px;
+        font-size: 15.5px;
+        line-height: 1.95;
+      }
+
+      .snif-fa-summary p:last-child {
+        margin-bottom: 0;
+      }
+
       /* ================= ریسپانسیو موبایل ================= */
       @media (max-width: 760px) {
         :root {
@@ -1350,8 +1681,23 @@
         .two-col,
         .two-col.tools-split,
         .contact-grid,
-        .form-row-2 {
+        .form-row-2,
+        .snif-sprint-grid {
           grid-template-columns: 1fr;
+        }
+        .snif-modal-backdrop {
+          padding: 12px;
+        }
+        .snif-modal-header {
+          padding: 11px 14px;
+        }
+        .snif-modal-tag {
+          font-size: 11px;
+          padding: 3px 9px;
+        }
+        .snif-modal-body {
+          padding: 20px 18px 26px;
+          font-size: 14.5px;
         }
         .deck-footer {
           padding: 12px 14px;
@@ -1747,7 +2093,7 @@
               </li>
               <li>
                 طراحی سیستم محتوای مجزا برای هر پلتفرم شامل TikTok SEO،
-                کمپین‌های UGC/کریتورها و چرخه ۵ مرحله‌ای بازیافت محتوا.
+                کمپین‌های UGC/کریتورها و چرخه ۴ مرحله‌ای بازیافت محتوا.
               </li>
               <li>
                 تدوین اسپرینت اجرایی ۳۰ روزه با KPIهای هدفمند برای افزایش
@@ -1761,6 +2107,11 @@
                 >اسپرینت ۳۰ روزه</span
               >
               <span class="badge-interactive soft">CRO و تجارت اجتماعی</span>
+            </div>
+            <div style="margin-top: 16px">
+              <button type="button" class="btn-primary" id="openSnifModalBtn">
+                📄 مشاهده استراتژی کامل Snif (EN / خلاصه فارسی)
+              </button>
             </div>
           </article>
 
@@ -1861,7 +2212,7 @@
                       margin-bottom: 6px;
                     "
                   >
-                    تسلط زبانی به جز زبان مادری
+                    زبان‌های بین‌المللی
                   </p>
                   <p
                     style="
@@ -2039,6 +2390,296 @@
       </section>
     </main>
 
+    <!-- پاپ‌آپ مقاله کیس‌استادی Snif -->
+    <div
+      class="snif-modal-backdrop"
+      id="snifModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="snifModalTitle"
+    >
+      <div class="snif-modal-card" id="snifModalCard">
+        <div class="snif-modal-header">
+          <span class="snif-modal-tag" id="snifModalTag">
+            Independent Strategy Case Study • US Market
+          </span>
+          <div class="snif-header-actions">
+            <button
+              type="button"
+              class="snif-lang-toggle"
+              id="snifLangToggle"
+              role="switch"
+              aria-checked="false"
+              aria-label="تغییر زبان بین انگلیسی و فارسی"
+            >
+              <span class="snif-lang-thumb" aria-hidden="true"></span>
+              <span class="snif-lang-label en">EN</span>
+              <span class="snif-lang-label fa">فا</span>
+            </button>
+            <button type="button" class="snif-close-btn" id="closeSnifModalBtn">
+              ✕ Close
+            </button>
+          </div>
+        </div>
+
+        <div class="snif-modal-body" id="snifModalBody">
+          <!-- نسخه کامل انگلیسی -->
+          <div class="snif-lang-en">
+            <h2 class="snif-article-title" id="snifModalTitle">
+              Snif: Turning “Try Before You Buy” into a Growth Engine on
+              Instagram &amp; TikTok
+            </h2>
+
+            <div class="snif-meta-bar">
+              <span><strong>Prepared by:</strong> Ali Dousti</span>
+              <span
+                ><strong>Role:</strong> Social Media &amp; Brand Growth
+                Strategist</span
+              >
+              <span
+                ><strong>Category:</strong> Fragrance &amp; Beauty
+                E-commerce</span
+              >
+              <span><strong>Platforms:</strong> TikTok &amp; Instagram</span>
+            </div>
+
+            <div class="snif-disclaimer">
+              <strong>Note:</strong> This is an independent practice case study
+              prepared for portfolio presentation. It is not an official project
+              with Snif.
+            </div>
+
+            <h3>1. The Real Challenge of Selling Perfume Online</h3>
+            <p>
+              Selling perfume online has one clear problem: you
+              <span class="snif-kw"
+                >cannot smell a bottle through a phone screen</span
+              >. Most traditional fragrance brands make this problem worse by
+              using hard, technical words and luxury ads that feel far from
+              everyday life.
+            </p>
+            <p>
+              Snif already takes a smarter path. The brand offers genderless
+              scents in simple, friendly language and sells across its website,
+              TikTok Shop, Amazon, and Ulta. More importantly, Snif offers a
+              strong commercial hook:
+              <span class="snif-kw">Try Before You Buy</span>, which lets
+              customers test eligible 30 ml bottles at home for seven days
+              before deciding what to keep. The goal of this strategy is to turn
+              that safe trial offer into a
+              <span class="snif-kw">steady content system</span> that lowers
+              buyer doubt and drives real sales.
+            </p>
+
+            <h3>2. Giving TikTok and Instagram Different Jobs</h3>
+            <p>
+              Posting the exact same video on both apps wastes their strengths.
+              In this plan, TikTok acts as the engine for
+              <span class="snif-kw"
+                >discovery, search traffic, and direct TikTok Shop sales</span
+              >. Snif has already proven that TikTok Live works well—for
+              example, making over $400,000 in a four-hour livestream with
+              Mikayla Nogueira. Instagram, on the other hand, works better as a
+              clean home for
+              <span class="snif-kw"
+                >brand identity, community trust, and website clicks</span
+              >.
+            </p>
+
+            <div class="snif-table-wrap">
+              <table class="snif-table">
+                <thead>
+                  <tr>
+                    <th>Area</th>
+                    <th>TikTok</th>
+                    <th>Instagram</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Main Goal</strong></td>
+                    <td>
+                      Reach new buyers, show up in search, drive TikTok Shop
+                      sales
+                    </td>
+                    <td>
+                      Build brand identity, keep followers engaged, send traffic
+                      to website
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Video Style</strong></td>
+                    <td>
+                      Simple phone-shot clips, raw UGC, fast hooks, search
+                      keywords
+                    </td>
+                    <td>
+                      Clean, well-shot lifestyle UGC and planned visual feeds
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best Formats</strong></td>
+                    <td>
+                      TikTok Shop Live, Stitch/Duet reactions, honest review
+                      clips
+                    </td>
+                    <td>
+                      Reels, educational Carousels, Story quizzes, Broadcast
+                      channel
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Metrics That Matter</strong></td>
+                    <td>3-second hold rate, watch time, TikTok Shop orders</td>
+                    <td>
+                      Saves, shares, profile visits, website link clicks (CTR)
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Showing Up in TikTok Search (Social SEO)</h3>
+            <p>
+              Today, many young shoppers
+              <span class="snif-kw">use TikTok like Google</span> before buying
+              a scent. Instead of guessing what to film, content should directly
+              answer three real search habits: mood searches like
+              <em>“clean girl perfume”</em>,
+              <em>“expensive smelling scents”</em>, or
+              <em>“date night fragrance”</em>; note searches like
+              <em>“best vanilla perfume”</em> or
+              <em>“woody scents for women”</em>; and trust searches like
+              <em>“is Snif perfume worth it?”</em> or
+              <em>“Snif try before you buy review”</em>.
+            </p>
+            <p>
+              To rank for these searches, creators should
+              <span class="snif-kw">speak these exact phrases out loud</span>,
+              place them clearly on screen in the first three seconds, and
+              repeat them naturally in the caption.
+            </p>
+
+            <h3>4. The Core Content Formula &amp; Reuse Cycle</h3>
+            <p>
+              Good fragrance content should make choosing a scent feel personal
+              and risk-free. Every strong video in this plan follows a simple
+              balance between character, real proof, and safe action:
+            </p>
+
+            <div class="snif-highlight-box">
+              <strong>Content Formula:</strong>
+              <span class="snif-formula">
+                [Personality] + [Real Customer Proof] + [Everyday Experience] +
+                [7-Day Safe Trial] = Confident Buying
+              </span>
+            </div>
+
+            <p>
+              To avoid wasting production budget, one strong creator video or
+              live clip goes through a
+              <span class="snif-kw">four-step reuse cycle</span>. First, it
+              launches organically on TikTok and Instagram Reels to test viewer
+              interest. Next, the best-performing organic clips move into Meta
+              Ads and TikTok Spark Ads for paid growth. Then, top clips and
+              honest reviews are added to Klaviyo email flows for abandoned
+              carts and trial follow-ups. Finally, those same customer reactions
+              sit on e-commerce product pages (PDPs) as real proof right before
+              checkout.
+            </p>
+
+            <h3>5. A 30-Day Execution Plan</h3>
+            <p>
+              Rather than posting randomly, the first month moves step by step
+              <span class="snif-kw">from wide attention to direct sales</span>:
+            </p>
+
+            <div class="snif-sprint-grid">
+              <div class="snif-week-card">
+                <strong>Week 1 — Discovery &amp; Hook Testing</strong>
+                Focus on reaching non-followers and testing TikTok search
+                topics. Publish three “Scent Personality” clips and two “Blind
+                Reaction” videos to see which hooks hold attention past three
+                seconds.
+              </div>
+              <div class="snif-week-card">
+                <strong>Week 2 — Clear Education &amp; Trust</strong>
+                Explain scent notes simply and show how the 7-day trial works.
+                Share two “Try Before You Buy” walkthroughs, two “How Skin
+                Affects Scent” carousels, and one creator partner test to grow
+                saves and profile visits.
+              </div>
+              <div class="snif-week-card">
+                <strong>Week 3 — Social Proof &amp; Community</strong>
+                Let real people do the talking. Run five creator 7-day wear
+                tests (“Would You Keep It?”) alongside interactive Instagram
+                Story quizzes so followers feel part of the testing process.
+              </div>
+              <div class="snif-week-card">
+                <strong>Week 4 — Sales &amp; Live Commerce</strong>
+                Turn warm attention into orders. Host one planned TikTok Shop
+                Live event, boost three sales-focused UGC ads, and publish two
+                side-by-side comparison Reels to lift trial starts and checkout
+                volume.
+              </div>
+            </div>
+
+            <h3>Closing Thought</h3>
+            <p>
+              When an online fragrance brand stops trying to sound exclusive and
+              instead shows honest wear tests, searchable answers, and a safe
+              way to try at home, social media stops being just a view
+              counter—it becomes a
+              <span class="snif-kw">reliable sales channel</span>.
+            </p>
+          </div>
+
+          <!-- نسخه خلاصه فارسی (۱/۵ مقاله انگلیسی) -->
+          <div class="snif-lang-fa">
+            <h2 class="snif-fa-title">
+              خلاصه استراتژی رشد برند عطر Snif در اینستاگرام و تیک‌تاک
+            </h2>
+
+            <div class="snif-fa-note">
+              <strong>توضیح:</strong> این تحلیل یک پروژه تمرینی مستقل برای نمایش
+              توانمندی استراتژیک در پورتفولیو است و همکاری رسمی با Snif محسوب
+              نمی‌شود.
+            </div>
+
+            <div class="snif-fa-summary">
+              <p>
+                <strong>مسئله و راه‌حل:</strong> بزرگ‌ترین مانع خرید عطر آنلاین،
+                <span class="snif-kw"
+                  >امکان‌پذیر نبودن تست بوی عطر پشت صفحه موبایل</span
+                >
+                است. Snif با پیشنهاد
+                <span class="snif-kw"
+                  >«۷ روز تست رایگان در خانه قبل از خرید»</span
+                >
+                این ریسک را کم می‌کند و هدف این استراتژی تبدیل همین مزیت به
+                موتور دائمی جذب مشتری است.
+              </p>
+              <p>
+                <strong>تقسیم نقش و سئو:</strong>
+                <span class="snif-kw">تیک‌تاک</span> مسئول جذب مخاطب جدید، شکار
+                جستجوهای خریداران (Social SEO) و فروش مستقیم در TikTok Shop است؛
+                <span class="snif-kw">اینستاگرام</span> هویت برند و اعتماد
+                مخاطبان وفادار را می‌سازد.
+              </p>
+              <p>
+                <strong>چرخه بازیافت و اسپرینت ۳۰ روزه:</strong> هر ویدئوی موفق
+                کریتورها در یک
+                <span class="snif-kw">چرخه ۴ مرحله‌ای</span> (ارگانیک ← تبلیغات
+                پولی ← ایمیل مارکتینگ ← صفحه محصول) استفاده می‌شود و اجرای ماه
+                اول در ۴ هفته از تست قلاب و آموزش، به اثبات اجتماعی و
+                <span class="snif-kw">فروش مستقیم و لایو</span> می‌رسد.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
       const slides = document.querySelectorAll(".slide");
       const chips = document.querySelectorAll(".nav-chip");
@@ -2067,6 +2708,15 @@
       const idleNextBtn = document.getElementById("idleNextBtn");
       const idleStayBtn = document.getElementById("idleStayBtn");
       const idleStartBtn = document.getElementById("idleStartBtn");
+
+      // پاپ‌آپ کیس‌استادی Snif
+      const snifModal = document.getElementById("snifModal");
+      const snifModalCard = document.getElementById("snifModalCard");
+      const snifModalBody = document.getElementById("snifModalBody");
+      const snifModalTag = document.getElementById("snifModalTag");
+      const snifLangToggle = document.getElementById("snifLangToggle");
+      const openSnifModalBtn = document.getElementById("openSnifModalBtn");
+      const closeSnifModalBtn = document.getElementById("closeSnifModalBtn");
 
       let idleTimer = null;
       let countdownInterval = null;
@@ -2224,6 +2874,7 @@
         stopAllIdleTimers();
 
         if (currentSlide >= totalSlides - 1) return;
+        if (snifModal && snifModal.classList.contains("is-open")) return;
 
         idleTimer = setTimeout(() => {
           const nextTitle = slides[currentSlide + 1].dataset.title;
@@ -2333,6 +2984,7 @@
         "touchend",
         (e) => {
           if (e.changedTouches.length !== 1) return;
+          if (snifModal && snifModal.classList.contains("is-open")) return;
           const activeTag = document.activeElement.tagName;
           if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
 
@@ -2351,6 +3003,10 @@
       );
 
       document.addEventListener("keydown", (e) => {
+        if (snifModal && snifModal.classList.contains("is-open")) {
+          if (e.key === "Escape") closeSnifModal();
+          return;
+        }
         const activeTag = document.activeElement.tagName;
         if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
         if (e.key === "ArrowLeft") goToSlide(currentSlide + 1);
@@ -2421,6 +3077,56 @@
           flashCopiedState(copySmsBtn, "✓ کپی شد");
         });
       });
+
+      // کنترل پاپ‌آپ کیس‌استادی Snif + سوئیچ زبان EN / فا
+      function setSnifLanguage(isPersian) {
+        snifModalCard.classList.toggle("is-fa", isPersian);
+        snifLangToggle.classList.toggle("is-fa", isPersian);
+        snifLangToggle.setAttribute("aria-checked", String(isPersian));
+
+        if (isPersian) {
+          snifModalTag.textContent = "خلاصه پروژه تحلیلی مستقل • بازار آمریکا";
+          closeSnifModalBtn.textContent = "✕ بستن";
+        } else {
+          snifModalTag.textContent =
+            "Independent Strategy Case Study • US Market";
+          closeSnifModalBtn.textContent = "✕ Close";
+        }
+
+        snifModalBody.scrollTop = 0;
+      }
+
+      function openSnifModal() {
+        stopAllIdleTimers();
+        setSnifLanguage(false);
+        snifModal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSnifModal() {
+        snifModal.classList.remove("is-open");
+        document.body.style.overflow = "";
+        startIdleWatcher();
+      }
+
+      if (
+        openSnifModalBtn &&
+        snifModal &&
+        closeSnifModalBtn &&
+        snifLangToggle
+      ) {
+        openSnifModalBtn.addEventListener("click", openSnifModal);
+        closeSnifModalBtn.addEventListener("click", closeSnifModal);
+
+        snifLangToggle.addEventListener("click", () => {
+          const nextIsFa = !snifModalCard.classList.contains("is-fa");
+          setSnifLanguage(nextIsFa);
+        });
+
+        snifModal.addEventListener("click", (e) => {
+          if (e.target === snifModal) closeSnifModal();
+        });
+      }
 
       goToSlide(0);
     </script>
