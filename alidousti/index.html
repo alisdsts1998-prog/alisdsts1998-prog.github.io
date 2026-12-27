@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>سیما آرمیده | پورتفولیو و سوابق بازاریابی دیجیتال</title>
+    <title>علی دوستی | پورتفولیو، سئو و تولید محتوای داستان‌محور</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -121,7 +121,7 @@
         flex-direction: column;
         line-height: 1.75;
         -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
 
       /* ================= نوار بالای صفحه ================= */
@@ -154,7 +154,6 @@
         min-width: 0;
       }
 
-      /* دکمه ظریف بازگشت به معرفی (وقتی هدر به پایین منتقل می‌شود) */
       .top-intro-back {
         display: none;
         font-family: inherit;
@@ -183,7 +182,6 @@
         border-color: var(--primary-soft);
       }
 
-      /* هویت برند (در اسلاید ۱ داخل نوار بالا، از اسلاید ۲ به بعد بالای تب‌ها با سایز ۲ برابر) */
       .brand-identity {
         display: inline-flex;
         align-items: center;
@@ -227,7 +225,6 @@
         color: var(--ink-muted);
       }
 
-      /* حالت بزرگ‌شده (~۲ برابر) بالای تب‌ها از اسلاید ۲ به بعد */
       .brand-identity.is-expanded {
         gap: 16px;
         padding: 4px 10px 8px;
@@ -253,7 +250,6 @@
         margin-top: 2px;
       }
 
-      /* خط خلاقانه‌ای که بعد از فرود هدر بالای تب‌ها کشیده می‌شود */
       .brand-identity.is-expanded::after {
         content: "";
         position: absolute;
@@ -287,7 +283,6 @@
         filter: drop-shadow(0 12px 24px rgba(45, 106, 97, 0.22));
       }
 
-      /* اسلات فرود هدر بالای badgeها */
       .hero-brand-slot {
         width: 100%;
         display: flex;
@@ -350,7 +345,7 @@
         box-shadow: 0 10px 24px rgba(43, 58, 85, 0.3);
       }
 
-      /* ================= کانتینر متمرکز و وسط‌چین شده در PC ================= */
+      /* ================= کانتینر متمرکز ================= */
       .deck-wrapper {
         flex: 1;
         width: var(--container-max);
@@ -362,7 +357,6 @@
         gap: 10px;
       }
 
-      /* نوار ناوبری سریع */
       .quick-nav {
         width: 100%;
         display: flex;
@@ -414,7 +408,6 @@
         box-shadow: 0 4px 12px rgba(43, 58, 85, 0.2);
       }
 
-      /* کارت اصلی متعادل روی متن */
       .deck-card {
         position: relative;
         background: var(--sheet-bg);
@@ -424,7 +417,7 @@
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        min-height: 490px;
+        min-height: 495px;
       }
 
       .progress-track {
@@ -469,7 +462,7 @@
         }
       }
 
-      /* ================= تایپوگرافی ملو، متعادل و خوانا ================= */
+      /* ================= تایپوگرافی ملو و ادیتوریال ================= */
       .eyebrow {
         display: inline-flex;
         align-items: center;
@@ -555,11 +548,19 @@
         padding-bottom: 1px;
       }
 
+      .stat-ltr {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
       .meta-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px 16px;
+        gap: 10px 14px;
         font-size: clamp(14px, 1.05vw, 15.5px);
         color: var(--ink-muted);
         margin-bottom: 18px;
@@ -576,17 +577,19 @@
       .interactive-chip-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 7px;
         font-family: inherit;
-        font-size: 14px;
+        font-size: 13.8px;
         font-weight: 700;
         color: var(--link-color);
         background: var(--card-slate-tint);
         border: 1px solid var(--border-mid);
-        padding: 6px 15px;
+        padding: 6px 14px;
         border-radius: 999px;
         text-decoration: none;
         cursor: pointer;
+        white-space: nowrap;
         direction: ltr;
         transition: all 0.2s ease;
       }
@@ -598,6 +601,17 @@
         border-color: transparent;
         transform: translateY(-2px);
         box-shadow: 0 6px 16px rgba(43, 58, 85, 0.2);
+      }
+
+      .interactive-chip-btn.sage-chip {
+        background: var(--card-sage-tint);
+        color: var(--sage);
+      }
+
+      .interactive-chip-btn.sage-chip:hover,
+      .interactive-chip-btn.sage-chip:active {
+        background: var(--btn-sage-bg);
+        color: #ffffff;
       }
 
       .lead-text {
@@ -622,7 +636,6 @@
         color: var(--ink-body);
       }
 
-      /* گرید آمار کلیدی */
       .metrics-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -649,7 +662,7 @@
       }
 
       .metric-value {
-        font-size: clamp(23px, 2vw, 29px);
+        font-size: clamp(22px, 1.9vw, 28px);
         font-weight: 800;
         color: var(--sage);
         line-height: 1.25;
@@ -671,7 +684,6 @@
         font-weight: 600;
       }
 
-      /* لیست بولت‌پوینت */
       .points-list {
         list-style: none;
         display: flex;
@@ -686,7 +698,7 @@
         background: var(--card-soft);
         border: 1px solid var(--border-light);
         border-radius: 13px;
-        font-size: clamp(15px, 1.15vw, 17px);
+        font-size: clamp(15px, 1.15vw, 16.8px);
         color: var(--ink-body);
         line-height: 1.8;
       }
@@ -708,7 +720,6 @@
         font-weight: 800;
       }
 
-      /* بنر آمار رشد داخل اسلایدهای شغلی */
       .impact-banner {
         margin-top: 18px;
         background: var(--card-sage-tint);
@@ -748,12 +759,15 @@
         margin-top: 2px;
       }
 
-      /* دو ستونه */
       .two-col {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
         margin-top: 12px;
+      }
+
+      .two-col.tools-split {
+        grid-template-columns: 1.42fr 0.78fr;
       }
 
       .sub-card {
@@ -771,7 +785,7 @@
       }
 
       .sub-card h3 {
-        font-size: clamp(16.5px, 1.25vw, 19px);
+        font-size: clamp(16.5px, 1.25vw, 18.5px);
         font-weight: 800;
         color: var(--ink-heading);
         margin-bottom: 5px;
@@ -791,21 +805,33 @@
         line-height: 1.85;
       }
 
-      /* Badgeهای تعاملی */
+      .tool-group-label {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--ink-muted);
+        margin: 12px 0 6px;
+        display: block;
+      }
+
       .tags-wrap {
         display: flex;
         flex-wrap: wrap;
-        gap: 9px;
-        margin-top: 16px;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .tags-wrap.compact {
+        margin-top: 4px;
+        gap: 7px;
       }
 
       .badge-interactive {
         background: var(--card-bg);
         border: 1px solid var(--border-mid);
         color: var(--ink-heading);
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
-        padding: 7px 15px;
+        padding: 6px 13px;
         border-radius: 999px;
         cursor: pointer;
         user-select: none;
@@ -1001,6 +1027,7 @@
         align-items: center;
         justify-content: center;
         gap: 7px;
+        white-space: nowrap;
         transition: all 0.2s ease;
       }
 
@@ -1024,6 +1051,7 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
+        white-space: nowrap;
         transition: all 0.2s ease;
       }
 
@@ -1035,6 +1063,7 @@
       }
 
       .btn-white-pill {
+        width: 100%;
         background: #ffffff;
         color: #1c2434;
         border: none;
@@ -1049,13 +1078,14 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        transition: all 0.2s ease;
+        white-space: nowrap;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
       }
 
-      .btn-white-pill:hover,
-      .btn-white-pill:active {
+      .btn-white-pill:hover {
         background: #eef4f2;
-        transform: translateY(-2px);
       }
 
       /* ================= فوتر با شمارنده ساده در وسط ================= */
@@ -1197,7 +1227,7 @@
         gap: 10px;
       }
 
-      /* ================= ریسپانسیو موبایل (تب‌های عناوین در پایین + اسلایدی) ================= */
+      /* ================= ریسپانسیو موبایل ================= */
       @media (max-width: 760px) {
         :root {
           --container-max: 100%;
@@ -1212,7 +1242,6 @@
         .brand-text span {
           display: none;
         }
-        /* در حالت بزرگ‌شده در موبایل (اسلاید ۲ تا ۹) عنوان کامل دیده شود */
         .brand-identity.is-expanded {
           gap: 12px;
           padding: 2px 6px 8px;
@@ -1248,7 +1277,6 @@
           min-height: auto;
         }
 
-        /* انتقال تب‌های عناوین به پایین صفحه در موبایل و قابلیت اسلاید افقی روان */
         .quick-nav {
           order: 2;
           position: sticky;
@@ -1315,11 +1343,12 @@
           height: 20px;
         }
         .badge-interactive {
-          font-size: 12.8px;
-          padding: 6px 13px;
+          font-size: 12.2px;
+          padding: 6px 12px;
         }
         .metrics-grid,
         .two-col,
+        .two-col.tools-split,
         .contact-grid,
         .form-row-2 {
           grid-template-columns: 1fr;
@@ -1342,12 +1371,10 @@
     <div class="top-bar-sticky">
       <header class="top-bar">
         <div class="top-brand-slot" id="topBrandSlot">
-          <!-- دکمه بازگشت ظریف فقط از اسلاید ۲ به بعد ظاهر می‌شود -->
           <button type="button" class="top-intro-back" id="topIntroBackBtn">
             ↺ معرفی
           </button>
 
-          <!-- بلوک هویت (در اسلاید ۱ اینجاست، در اسلاید ۲ تا ۹ با FLIP می‌آید بالای تب‌ها) -->
           <div class="brand-identity" id="brandIdentity">
             <div class="avatar-svg-box" aria-hidden="true">
               <svg
@@ -1392,8 +1419,8 @@
               </svg>
             </div>
             <div class="brand-text">
-              <strong>سیما آرمیده</strong>
-              <span>بازاریابی دیجیتال | استراتژی محتوا و رشد</span>
+              <strong>علی دوستی</strong>
+              <span>سئو، روایتگری و تولید محتوای ویدئویی</span>
             </div>
           </div>
         </div>
@@ -1409,19 +1436,18 @@
 
     <!-- کانتینر یکپارچه و متمرکز -->
     <main class="deck-wrapper">
-      <!-- جایگاه فرود هدرِ ۲ برابری بالای تب‌ها (فقط از اسلاید ۲ تا ۹) -->
       <div class="hero-brand-slot" id="heroBrandSlot"></div>
 
-      <!-- نوار ناوبری عناوین (در دسکتاپ بالا، در موبایل پایین صفحه و قابل اسلاید) -->
+      <!-- نوار ناوبری عناوین -->
       <nav class="quick-nav" id="quickNav" aria-label="بخش‌های پورتفولیو">
         <button class="nav-chip active" data-index="0">معرفی</button>
-        <button class="nav-chip" data-index="1">iliya.pay</button>
-        <button class="nav-chip" data-index="2">اوکی‌اکسچنج</button>
-        <button class="nav-chip" data-index="3">یسناپارس</button>
-        <button class="nav-chip" data-index="4">توس تحریر</button>
-        <button class="nav-chip" data-index="5">صداوسیما و خبر فوری</button>
-        <button class="nav-chip" data-index="6">پروژه‌های مستقل</button>
-        <button class="nav-chip" data-index="7">مهارت‌ها و تحصیلات</button>
+        <button class="nav-chip" data-index="1">World Med Tour</button>
+        <button class="nav-chip" data-index="2">کانال روایتگری</button>
+        <button class="nav-chip" data-index="3">کریپتو</button>
+        <button class="nav-chip" data-index="4">کیس ۵۰ میلیاردی</button>
+        <button class="nav-chip" data-index="5">پروژه Snif</button>
+        <button class="nav-chip" data-index="6">فرمند و فروش</button>
+        <button class="nav-chip" data-index="7">مهارت‌ها و ابزارها</button>
         <button class="nav-chip" data-index="8">شروع همکاری</button>
       </nav>
 
@@ -1461,24 +1487,25 @@
         </div>
 
         <div class="slide-stage" id="slideStage">
-          <!-- اسلاید ۱: معرفی -->
+          <!-- اسلاید ۱: معرفی و فلسفه کاری -->
           <article class="slide active" data-title="معرفی">
-            <span class="eyebrow">پورتفولیو و سوابق حرفه‌ای</span>
-            <h1>سیما آرمیده</h1>
+            <span class="eyebrow">پورتفولیو، روایتگری و استراتژی رشد</span>
+            <h1>علی دوستی</h1>
             <div class="subtitle">
-              کارشناس بازاریابی دیجیتال | استراتژی محتوا، کمپین و رشد
+              کارشناس بازاریابی دیجیتال | سئو، تولید محتوای ویدئویی و استراتژیست
+              رشد
             </div>
 
             <div class="meta-row">
               <span class="meta-item">📍 مشهد، ایران</span>
               <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=Simaaramide@gmail.com&su=%D8%B4%D8%B1%D9%88%D8%B9%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20-%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=alisdsts1998@gmail.com&su=%D8%B4%D8%B1%D9%88%D8%B9%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20-%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84"
                 target="_blank"
                 rel="noopener"
                 class="interactive-chip-btn"
                 title="ارسال مستقیم در Gmail"
               >
-                ✉️ Simaaramide@gmail.com
+                ✉️ alisdsts1998@gmail.com
               </a>
               <button
                 type="button"
@@ -1488,312 +1515,386 @@
               >
                 📋 کپی ایمیل
               </button>
+              <a
+                href="https://www.youtube.com/@AliDousti6776"
+                target="_blank"
+                rel="noopener"
+                class="interactive-chip-btn sage-chip"
+                style="direction: rtl"
+              >
+                ▶️ یوتیوب شخصی
+              </a>
             </div>
 
             <div class="hero-summary-panel">
               <p>
-                کارشناس بازاریابی دیجیتال با تجربه در
-                <span class="kw-line">استراتژی محتوا</span>، مدیریت شبکه‌های
-                اجتماعی و اجرای <span class="kw-line">کمپین‌های تبلیغاتی</span>.
-                سابقه همکاری با برندهای حوزه تجارت الکترونیک، خدمات مالی، زیبایی
-                و خودرو؛ با تمرکز بر رشد مخاطب، افزایش تعامل و تحقق اهداف برند.
+                متخصص بازاریابی دیجیتال با تمرکز ویژه بر
+                <span class="kw-line">تولید محتوای داستان‌محور</span>، سئو و
+                <span class="kw-line">جذب سرنخ هدفمند (Lead Generation)</span>.
+                تجربه عملی من از فروش حضوری به بیش از ۱۰۰۰ مشتری شروع شد و امروز
+                در اجرای صفر تا صد ویدئوهای کوتاه، طراحی ساختار HTML وب‌سایت و
+                ساخت کمپین‌های تبدیل‌محور جریان دارد؛ جایی که کیفیت مخاطب و فروش
+                واقعی اولویت مطلق است.
               </p>
             </div>
 
             <div class="metrics-grid">
               <div class="metric-box">
-                <div class="metric-value">+۱ میلیون</div>
-                <div class="metric-label">بازدید محتوای ارگانیک</div>
+                <div class="metric-value">
+                  <span class="stat-ltr">۶۰ → ۱۴۰</span>
+                </div>
+                <div class="metric-label">کلیک روزانه ارگانیک در گوگل</div>
                 <span class="metric-timeframe"
-                  >در کمپین‌های محتوایی هدفمند</span
+                  >طی ۴ ماه اسپرینت سئو بدون تبلیغات (World Med Tour)</span
                 >
               </div>
               <div class="metric-box">
-                <div class="metric-value">+۱۰ پروژه</div>
-                <div class="metric-label">همکاری مستقل در ۵ صنعت</div>
+                <div class="metric-value">
+                  <span class="stat-ltr">۴۰K → ۱۰۰K</span>
+                </div>
+                <div class="metric-label">رشد صفحه و ثبت ۸۰۰K بازدید</div>
                 <span class="metric-timeframe"
-                  >زیبایی، خودرو، لوازم خانگی، مالی و تجاری</span
+                  >طی ۱ ماه کمپین کریپتو با تست A/B قلاب‌ها</span
                 >
               </div>
               <div class="metric-box">
-                <div class="metric-value">۱۵۰K → ۲۵۰K</div>
-                <div class="metric-label">رشد شاخص صفحه (+۱۰۰K)</div>
-                <span class="metric-timeframe">طی بازه ۳ ماهه کمپین</span>
+                <div class="metric-value">۵۰ میلیارد</div>
+                <div class="metric-label">گردش مالی با ۵۰۰ فالوور هدفمند</div>
+                <span class="metric-timeframe"
+                  >نمونه واقعی لیدسازی در فروش سنگ</span
+                >
               </div>
             </div>
           </article>
 
-          <!-- اسلاید ۲: iliya.pay -->
-          <article class="slide" data-title="iliya.pay">
-            <span class="eyebrow">تجربه شغلی ۱</span>
-            <h2>تولیدکننده محتوا و همکار تبلیغاتی</h2>
-            <div class="subtitle">iliya.pay</div>
+          <!-- اسلاید ۲: World Med Tour -->
+          <article class="slide" data-title="World Med Tour">
+            <span class="eyebrow">تجربه شغلی ۱ (فعال)</span>
+            <h2>سئو و تولید محتوا</h2>
+            <div class="subtitle">World Med Tour (wmedtour.com)</div>
             <div class="meta-row">
               <span class="meta-item">📅 ۱۴۰۵ تاکنون</span>
-              <span class="meta-item">💳 حوزه پرداخت و خدمات مالی</span>
-            </div>
-            <ul class="points-list">
-              <li>
-                ایده‌پردازی تبلیغاتی و طراحی کانسپت‌های خلاقانه متناسب با
-                مخاطبان خدمات پرداخت.
-              </li>
-              <li>
-                تولید محتوای تبلیغاتی با هدف معرفی شفاف خدمات و تقویت اعتماد
-                برند.
-              </li>
-              <li>
-                حضور مقابل دوربین در محتوای تصویری و ویدئویی برند برای برقراری
-                ارتباط مستقیم با مخاطب.
-              </li>
-            </ul>
-            <div class="tags-wrap">
-              <span class="badge-interactive soft">ویدئو مارکتینگ</span>
-              <span class="badge-interactive soft green-hover"
-                >ایده‌پردازی تبلیغاتی</span
+              <span class="meta-item"
+                >🌐 سئو بین‌المللی و معماری محتوای HTML</span
               >
-              <span class="badge-interactive soft">حضور مقابل دوربین</span>
-            </div>
-          </article>
-
-          <!-- اسلاید ۳: صرافی اوکی‌اکسچنج -->
-          <article class="slide" data-title="اوکی‌اکسچنج">
-            <span class="eyebrow">تجربه شغلی ۲</span>
-            <h2>کارشناس شبکه‌های اجتماعی</h2>
-            <div class="subtitle">صرافی اوکی‌اکسچنج</div>
-            <div class="meta-row">
-              <span class="meta-item">📅 ۱۴۰۳ تا ۱۴۰۴ </span>
-              <span class="meta-item">📈 حوزه فین‌تک و رمزارز</span>
             </div>
             <ul class="points-list">
               <li>
-                برنامه‌ریزی محتوا و نگارش سناریوهای تبلیغاتی متناسب با فضای
-                رقابتی بازار مالی.
+                طراحی ساختار وب‌سایت و مقالات وبلاگ به شکلی کاربرپسند و مدرن
+                برای حداکثر خوانایی و ماندگاری مخاطب (Retention).
               </li>
               <li>
-                مشارکت در طراحی و اجرای کمپین‌های جذب مخاطب و ثبت‌نام کاربران
-                جدید.
+                تولید صفحات استاندارد HTML و کدنویسی پالیش‌شده با هوش مصنوعی
+                (مهندسی و ویرایش دقیق محتوا، نه تولید ماشینی خام).
               </li>
               <li>
-                تحلیل رقبا و مدیریت هدفمند تبلیغات محتوایی در پلتفرم تلگرام.
+                رشد مستمر سئو و زیرساخت محتوایی وب‌سایت در مسیر آماده‌سازی برای
+                لانچ نهایی و کمپین‌های تبلیغاتی آتی.
               </li>
-            </ul>
-            <div class="tags-wrap">
-              <span class="badge-interactive soft">کمپین جذب و ثبت‌نام</span>
-              <span class="badge-interactive soft green-hover"
-                >تبلیغات تلگرام</span
-              >
-              <span class="badge-interactive soft">تحلیل رقبا</span>
-            </div>
-          </article>
-
-          <!-- اسلاید ۴: یسناپارس -->
-          <article class="slide" data-title="یسناپارس">
-            <span class="eyebrow">تجربه شغلی ۳</span>
-            <h2>کارشناس توسعه بازار</h2>
-            <div class="subtitle">یسناپارس</div>
-            <div class="meta-row">
-              <span class="meta-item">📅 خرداد تا آبان ۱۴۰۲</span>
-              <span class="meta-item">🎯 توسعه بازار و فروش</span>
-            </div>
-            <ul class="points-list">
-              <li>
-                همکاری در اجرای فعالیت‌های بازاریابی و روابط عمومی سازمان.
-              </li>
-              <li>
-                تمرکز بر جذب مشتری و ایجاد سرنخ فروش (Lead Generation) برای
-                پشتیبانی از تیم فروش.
-              </li>
-              <li>
-                بررسی بازار و شناسایی فرصت‌های تازه برای گسترش ارتباطات تجاری.
-              </li>
-            </ul>
-            <div class="tags-wrap">
-              <span class="badge-interactive soft green-hover"
-                >ایجاد سرنخ فروش</span
-              >
-              <span class="badge-interactive soft">روابط عمومی</span>
-              <span class="badge-interactive soft">تحقیقات بازار</span>
-            </div>
-          </article>
-
-          <!-- اسلاید ۵: توس تحریر -->
-          <article class="slide" data-title="توس تحریر">
-            <span class="eyebrow">تجربه شغلی ۴</span>
-            <h2>مدیر شبکه‌های اجتماعی</h2>
-            <div class="subtitle">توس تحریر</div>
-            <div class="meta-row">
-              <span class="meta-item">📅 ۱۴۰۰ تا ۱۴۰۲</span>
-              <span class="meta-item">🛍️ تجارت الکترونیک و فروشگاهی</span>
-            </div>
-            <ul class="points-list">
-              <li>
-                تدوین استراتژی محتوای اینستاگرام متناسب با پرسونای خریداران
-                آنلاین.
-              </li>
-              <li>سناریونویسی منظم و هدایت محتوای تصویری و ریلزهای برند.</li>
             </ul>
             <div class="impact-banner">
               <div>
-                <span class="impact-title">نتیجه کلیدی رشد صفحه:</span>
+                <span class="impact-title"
+                  >عملکرد Google Search Console (کاملاً ارگانیک و بدون
+                  تبلیغات):</span
+                >
                 <span class="impact-period"
-                  >بازه اسپرینت رشد: طی ۳ ماه فعالیت متمرکز محتوایی</span
+                  >رشد ۱۳۳ درصدی ترافیک روزانه در اسپرینت ۴ ماهه</span
                 >
               </div>
               <div class="impact-right">
-                <span class="impact-stat">۱۰۰ هزار ← ۱۵۰ هزار دنبال‌کننده</span>
+                <span class="impact-stat">
+                  <span class="stat-ltr">۶۰ → ۱۴۰</span> کلیک روزانه
+                </span>
               </div>
             </div>
           </article>
 
-          <!-- اسلاید ۶: صداوسیما و خبر فوری -->
-          <article class="slide" data-title="صداوسیما و خبر فوری">
-            <span class="eyebrow">تجربه شغلی ۵ و ۶ (همکاری هم‌زمان)</span>
-            <h2>مدیریت هم‌زمان رسانه‌های خبری پربازدید</h2>
+          <!-- اسلاید ۳: دنیای روایتگری (یوتیوب و اینستاگرام شخصی) -->
+          <article class="slide" data-title="کانال روایتگری">
+            <span class="eyebrow">پروژه شخصی و اجرا مقابل دوربین</span>
+            <h2>خالق محتوا و روایتگر (تولید صفر تا صد)</h2>
+            <div class="subtitle">کانال یوتیوب و صفحه اینستاگرام شخصی</div>
             <div class="meta-row">
-              <span class="meta-item">📅 ۱۳۹۹ تا ۱۴۰۱</span>
-              <span class="meta-item">⚡ مدیریت هم‌زمان دو مجموعه خبری</span>
+              <span class="meta-item">📅 ۱۴۰۵ تاکنون (۲ ماهه اخیر)</span>
+              <span class="meta-item">🎬 روایتگری تاریخ و داستان‌محوری</span>
+              <a
+                href="https://www.youtube.com/@AliDousti6776"
+                target="_blank"
+                rel="noopener"
+                class="interactive-chip-btn sage-chip"
+                style="direction: rtl"
+              >
+                ▶️ مشاهده اجرا در یوتیوب
+              </a>
             </div>
-            <div class="two-col">
-              <div class="sub-card">
-                <h3>مدیر شبکه‌های اجتماعی</h3>
-                <span class="sub-meta">صداوسیمای مرکز خراسان رضوی</span>
-                <p>
-                  مدیریت و برنامه‌ریزی محتوای شبکه‌های اجتماعی، پوشش سریع اخبار
-                  و بهینه‌سازی ساختار محتوا برای افزایش تعامل مخاطبان.
-                </p>
-              </div>
-              <div class="sub-card green-top">
-                <h3>ادمین و مدیر محتوا</h3>
-                <span class="sub-meta"
-                  >خبر فوری | جهش رشد در بازه ۳ تا ۴ ماهه</span
+            <ul class="points-list">
+              <li>
+                روایتگری تاریخ با ساختار داستانی و جذاب (با برنامه گسترش به
+                ادبیات و داستان‌سرایی).
+              </li>
+              <li>
+                اجرای کامل و مستقل تمام مراحل تولید محتوا: استراتژی،
+                اسکریپت‌نویسی، طراحی صحنه، نورپردازی، تصویربرداری مقابل دوربین و
+                تدوین.
+              </li>
+            </ul>
+            <div class="impact-banner">
+              <div>
+                <span class="impact-title"
+                  >دستاورد اولین ریلز صفحه (شروع از صفر):</span
                 >
-                <p>
-                  مدیریت انتشار سریع محتوا و مشارکت در رشد دو صفحه:
-                  <br /><strong>• رشد از ۱۰ هزار به ۸۰ هزار</strong>
-                  <span style="font-size: 13px; color: var(--ink-muted)"
-                    >(طی بازه ۳ ماهه)</span
-                  >
-                  <br /><strong>• رشد از زیر ۱۰ هزار به ۶۰ هزار</strong>
-                  <span style="font-size: 13px; color: var(--ink-muted)"
-                    >(طی بازه ۴ ماهه)</span
-                  >
-                </p>
+                <span class="impact-period"
+                  >با صفر دنبال‌کننده و بدون هیچ‌گونه بوست یا تبلیغ پولی</span
+                >
+              </div>
+              <div class="impact-right">
+                <span class="impact-stat">۱۰,۰۰۰ تعامل (Engagement)</span>
               </div>
             </div>
           </article>
 
-          <!-- اسلاید ۷: پروژه‌های مستقل -->
-          <article class="slide" data-title="پروژه‌های مستقل">
-            <span class="eyebrow growth"
-              >پروژه‌های مستقل و دستاوردهای شاخص</span
-            >
-            <h2>اجرای بیش از ۱۰ پروژه مستقل و کمپین رشد</h2>
+          <!-- اسلاید ۴: کریپتو -->
+          <article class="slide" data-title="کریپتو">
+            <span class="eyebrow">تجربه شغلی ۲ (هم‌زمان با فرمند)</span>
+            <h2>تولیدکننده محتوا و استراتژیست رشد</h2>
+            <div class="subtitle">
+              پروژه‌های حوزه کریپتو (Instagram Reels &amp; TikTok)
+            </div>
+            <div class="meta-row">
+              <span class="meta-item">📅 ۱۴۰۳ تا ۱۴۰۴</span>
+              <span class="meta-item">📊 تست A/B و تولید ویدئوی کوتاه</span>
+            </div>
+            <ul class="points-list">
+              <li>
+                تولید ویدئوهای کوتاه برای ساده‌سازی مفاهیم رمزارز و روان‌شناسی
+                معامله‌گری با رصد دقیق Watch Time، CTR و Saves.
+              </li>
+              <li>
+                پیاده‌سازی فرمول تست سیستماتیک: تولید ۱۰ قلاب و ۱۰ CTA متفاوت
+                روی ۱ تا ۲ بدنه ثابت به‌صورت Trial و انتشار بهترین نسخه.
+              </li>
+              <li>
+                مدیریت بحران و عملیات اکانت: رفع محدودیت و خارج کردن پیج از بنِ
+                الگوریتم اینستاگرام پس از رشد سریع با پیگیری‌های اداری.
+              </li>
+            </ul>
+            <div class="impact-banner">
+              <div>
+                <span class="impact-title"
+                  >نتایج کمپین رشد و بازدید ویدئوها:</span
+                >
+                <span class="impact-period"
+                  >در بازه ۱ ماهه کمپین (در کنار ثبت ۸۰۰K بازدید روی صفحه
+                  ۴۰K)</span
+                >
+              </div>
+              <div class="impact-right">
+                <span class="impact-stat">
+                  <span class="stat-ltr">۴۰K → ۱۰۰K</span> دنبال‌کننده
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- اسلاید ۵: تجربه لیدسازی واقعی (کیس ۵۰ میلیاردی) -->
+          <article class="slide" data-title="کیس ۵۰ میلیاردی">
+            <span class="eyebrow growth">فلسفه لیدمحور و کیفیت مخاطب</span>
+            <h2>هدفمندی مخاطب مهم‌تر از تعداد دنبال‌کننده است</h2>
             <p class="lead-text">
-              تدوین <span class="kw-line-light">استراتژی محتوا</span>، طراحی
-              سناریو و اجرای تبلیغات شبکه‌های اجتماعی برای کسب‌وکارهای حوزه‌های:
+              در نگاه من، بازدیدهای صرفاً سرگرم‌کننده بدون
+              <span class="kw-line-light">هویت برند و قیف تبدیل</span> نه‌تنها
+              سودی ندارند، بلکه می‌توانند به برند آسیب بزنند؛ اولویت اصلی خلق
+              سرنخ فروش باکیفیت (Lead Generation) است.
             </p>
-            <div class="tags-wrap">
-              <span class="badge-interactive soft green-hover">زیبایی</span>
-              <span class="badge-interactive soft">خودرو</span>
-              <span class="badge-interactive soft green-hover"
-                >لوازم خانگی</span
-              >
-              <span class="badge-interactive soft">خدمات مالی</span>
-              <span class="badge-interactive soft green-hover"
-                >کسب‌وکارهای تجاری</span
-              >
-            </div>
-            <div class="metrics-grid">
-              <div class="metric-box">
-                <div class="metric-value">۱۵۰K → ۲۵۰K</div>
-                <div class="metric-label">رشد صفحه (+۱۰۰ هزار دنبال‌کننده)</div>
-                <span class="metric-timeframe"
-                  >طی کمپین ۳ ماهه (در کنار ارتقای ۱۰۰K به ۱۵۰K)</span
-                >
+            <div class="two-col" style="margin-top: 18px">
+              <div class="sub-card green-top">
+                <h3>کیس واقعی فروش سنگ</h3>
+                <span class="sub-meta">اثبات عملی قدرت مخاطب هدفمند</span>
+                <p>
+                  در همکاری با یک کسب‌وکار فروش سنگ، تنها با
+                  <strong>۵۰۰ دنبال‌کننده کاملاً هدفمند در اینستاگرام</strong>،
+                  حدود <strong>۵۰ میلیارد تومان گردش مالی</strong> از طریق صفحه
+                  و هدایت مستقیم مشتریان ثبت شد.
+                </p>
               </div>
-              <div class="metric-box">
-                <div class="metric-value">+۱ میلیون</div>
-                <div class="metric-label">بازدید محتوای ارگانیک</div>
-                <span class="metric-timeframe"
-                  >در بازه ۲ ماهه انتشار وایرال و کمپین‌ها</span
-                >
-              </div>
-              <div class="metric-box">
-                <div class="metric-value">۱۰K → ۸۰K</div>
-                <div class="metric-label">و رشد زیر ۱۰K به ۶۰K (خبر فوری)</div>
-                <span class="metric-timeframe"
-                  >طی بازه ۳ تا ۴ ماهه رشد متمرکز</span
-                >
+              <div class="sub-card">
+                <h3>معماری محتوای تبدیل‌محور</h3>
+                <span class="sub-meta">فراتر از عدد ویو و فالوور</span>
+                <p>
+                  طراحی قلاب‌ها، اسکریپت‌ها و CTAها بر اساس دغدغه واقعی خریدار
+                  تا به جای جذب ترافیک عبوری، مشتری واقعی وارد مسیر گفتگو و خرید
+                  شود.
+                </p>
               </div>
             </div>
           </article>
 
-          <!-- اسلاید ۸: مهارت‌ها و تحصیلات -->
-          <article class="slide" data-title="مهارت‌ها و تحصیلات">
-            <span class="eyebrow">تخصص، ابزارها و تحصیلات دانشگاهی</span>
-            <h2>مهارت‌ها، ابزارها و سوابق تحصیلی</h2>
+          <!-- اسلاید ۶: کیس‌استادی Snif -->
+          <article class="slide" data-title="پروژه Snif">
+            <span class="eyebrow">کیس‌استادی استراتژی رشد بین‌المللی</span>
+            <h2>استراتژی رشد تیک‌تاک و اینستاگرام (برند عطر Snif)</h2>
+            <div class="meta-row">
+              <span class="meta-item">🧴 حوزه زیبایی، عطر و لایف‌استایل</span>
+              <span class="meta-item"
+                >🎯 Social Commerce &amp; Acquisition Engine</span
+              >
+            </div>
+            <ul class="points-list">
+              <li>
+                تبدیل مدل «Try Before You Buy» برند Snif به یک موتور تکرارپذیر
+                جذب مشتری در اینستاگرام و تیک‌تاک برای کاهش اصطکاک خرید آنلاین.
+              </li>
+              <li>
+                طراحی سیستم محتوای مجزا برای هر پلتفرم شامل TikTok SEO،
+                کمپین‌های UGC/کریتورها و چرخه ۵ مرحله‌ای بازیافت محتوا.
+              </li>
+              <li>
+                تدوین اسپرینت اجرایی ۳۰ روزه با KPIهای هدفمند برای افزایش
+                دسترسی، رشد نرخ تست محصول و حداکثرسازی فروش.
+              </li>
+            </ul>
+            <div class="tags-wrap">
+              <span class="badge-interactive soft green-hover">TikTok SEO</span>
+              <span class="badge-interactive soft">استراتژی UGC</span>
+              <span class="badge-interactive soft green-hover"
+                >اسپرینت ۳۰ روزه</span
+              >
+              <span class="badge-interactive soft">CRO و تجارت اجتماعی</span>
+            </div>
+          </article>
+
+          <!-- اسلاید ۷: فرمند و فروش میدانی -->
+          <article class="slide" data-title="فرمند و فروش">
+            <span class="eyebrow"
+              >ریشه‌های ۶ ساله برندینگ و فروش (۱۳۹۸–۱۴۰۴)</span
+            >
+            <h2>فعال‌سازی برند در فرمند و روان‌شناسی فروش میدانی</h2>
+            <div class="meta-row">
+              <span class="meta-item"
+                >📅 ۱۳۹۸ تا اواخر ۱۴۰۴ (۶ سال سابقه پیوسته)</span
+              >
+              <span class="meta-item">🛒 تحلیل رفتار واقعی خریدار</span>
+            </div>
             <div class="two-col">
               <div class="sub-card">
-                <h3>مهارت‌ها و ابزارهای تخصصی</h3>
-                <div class="tags-wrap" style="margin-top: 10px">
-                  <span class="badge-interactive">بازاریابی دیجیتال</span>
-                  <span class="badge-interactive">استراتژی محتوا</span>
-                  <span class="badge-interactive">برنامه‌ریزی کمپین</span>
-                  <span class="badge-interactive">تحلیل رقبا</span>
-                  <span class="badge-interactive">ارزیابی عملکرد محتوا</span>
-                  <span class="badge-interactive">سناریونویسی</span>
+                <h3>کارشناس فعال‌سازی برند و مرچندایزینگ</h3>
+                <span class="sub-meta"
+                  >صنایع غذایی فرمند | ۱۴۰۱ تا اواخر ۱۴۰۴ (۳ سال)</span
+                >
+                <p>
+                  اجرای مرچندایزینگ بصری (Visual Merchandising) و فعال‌سازی برند
+                  در نقطه فروش (POS) در فروشگاه‌های مدرن و زنجیره‌ای و تحلیل
+                  رفتار خریدار در قفسه برای افزایش دیده‌شدن محصول.
+                </p>
+              </div>
+              <div class="sub-card green-top">
+                <h3>کارشناس فروش و تجربه مشتری</h3>
+                <span class="sub-meta">فروش میدانی | ۱۳۹۸ تا ۱۴۰۱ (۳ سال)</span>
+                <p>
+                  تعامل حضوری با بیش از <strong>۱۰۰۰ مشتری</strong>؛ تسلط عملی
+                  بر رفع موانع ذهنی (Objection Handling)، اعتمادسازی و محرک‌های
+                  خرید که امروز پایه کپی‌رایتینگ و قلاب‌نویسی من است.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- اسلاید ۸: مهارت‌ها، ابزارهای کامل و زبان‌ها -->
+          <article class="slide" data-title="مهارت‌ها و ابزارها">
+            <span class="eyebrow">تخصص، جعبه‌ابزار فنی و زبان‌ها</span>
+            <h2>مهارت‌ها، ابزارهای مسلط و زبان‌ها</h2>
+            <div class="two-col tools-split">
+              <div class="sub-card">
+                <h3>جعبه‌ابزار تخصصی</h3>
+
+                <span class="tool-group-label"
+                  >🎬 ویدئو، صدا، تصویربرداری و طراحی</span
+                >
+                <div class="tags-wrap compact">
+                  <span class="badge-interactive">Adobe Premiere</span>
+                  <span class="badge-interactive green-hover">CapCut</span>
+                  <span class="badge-interactive">Adobe Audition</span>
+                  <span class="badge-interactive">Blackmagic Camera</span>
+                  <span class="badge-interactive">Photoshop</span>
+                  <span class="badge-interactive green-hover">Figma</span>
                 </div>
-                <div class="tags-wrap" style="margin-top: 14px">
+
+                <span class="tool-group-label"
+                  >✍️ استراتژی، اسکریپت، تحقیق سئو و AI</span
+                >
+                <div class="tags-wrap compact">
+                  <span class="badge-interactive soft">Notion</span>
+                  <span class="badge-interactive soft">Google Docs</span>
                   <span class="badge-interactive soft green-hover"
-                    >Instagram Insights</span
+                    >Semrush</span
                   >
-                  <span class="badge-interactive soft"
-                    >Meta Business Suite</span
+                  <span class="badge-interactive soft green-hover">Ahrefs</span>
+                  <span class="badge-interactive soft">Perplexity</span>
+                  <span class="badge-interactive soft">ChatGPT</span>
+                  <span class="badge-interactive soft">Claude</span>
+                  <span class="badge-interactive soft">Gemini</span>
+                </div>
+
+                <span class="tool-group-label"
+                  >⚙️ سئو فنی، HTML، پرفورمنس و CRM</span
+                >
+                <div class="tags-wrap compact">
+                  <span class="badge-interactive green-hover"
+                    >Google Search Console</span
                   >
-                  <span class="badge-interactive soft green-hover"
-                    >Excel &amp; Sheets</span
-                  >
-                  <span class="badge-interactive soft">Canva</span>
-                  <span class="badge-interactive soft">Photoshop</span>
-                  <span class="badge-interactive soft green-hover">CapCut</span>
+                  <span class="badge-interactive">Schema (JSON-LD)</span>
+                  <span class="badge-interactive">VS Code</span>
+                  <span class="badge-interactive">Git / GitHub</span>
+                  <span class="badge-interactive green-hover">HubSpot</span>
                 </div>
               </div>
 
               <div class="sub-card green-top">
-                <h3>تحصیلات و دوره‌های مدیریتی</h3>
-                <div style="margin-top: 12px">
+                <h3>زبان‌ها و مسیر یادگیری</h3>
+                <div style="margin-top: 10px">
                   <p
                     style="
                       color: var(--ink-heading);
                       font-weight: 800;
-                      font-size: 16.5px;
-                      margin-bottom: 4px;
+                      font-size: 16px;
+                      margin-bottom: 6px;
                     "
                   >
-                    دوره MBA (مدیریت کسب‌وکار)
+                    تسلط زبانی
                   </p>
                   <p
                     style="
                       font-size: 14.5px;
-                      color: var(--ink-muted);
-                      margin-bottom: 18px;
+                      color: var(--ink-body);
+                      line-height: 1.9;
+                      margin-bottom: 16px;
                     "
                   >
-                    دانشگاه تهران – آموزش مجازی | ۱۴۰۴
+                    • انگلیسی: مسلط (<strong>IELTS 6.5</strong>) <br />• آلمانی:
+                    مکالمه روزمره <br />• فارسی: زبان مادری
                   </p>
 
                   <p
                     style="
                       color: var(--ink-heading);
                       font-weight: 800;
-                      font-size: 16.5px;
-                      margin-bottom: 4px;
+                      font-size: 15.5px;
+                      margin-bottom: 6px;
                     "
                   >
-                    کارشناسی مدیریت بازرگانی
+                    پیشینه مدیریتی و یادگیری مستمر
                   </p>
-                  <p style="font-size: 14.5px; color: var(--ink-muted)">
-                    دانشگاه آزاد اسلامی واحد مشهد | ۱۴۰۲ تاکنون (در حال تحصیل)
+                  <p
+                    style="
+                      font-size: 14.5px;
+                      color: var(--ink-body);
+                      line-height: 1.85;
+                    "
+                  >
+                    <strong>مدیریت کسب‌وکار (MBA) — دانشگاه تهران</strong>
+                    <br />استراتژی شبکه‌های اجتماعی، اسکریپت‌نویسی کوتاه، سئو،
+                    روان‌شناسی مصرف‌کننده و CRO
                   </p>
                 </div>
               </div>
@@ -1811,7 +1912,7 @@
                 <h3>💬 ارسال پیامک فوری (SMS)</h3>
                 <p class="sms-hint">
                   مشخصات همکاری و ساعت تماس را بنویسید تا پیامک آماده برای شماره
-                  <strong>۰۹۳۳۹۴۶۰۳۰۲</strong> ارسال شود:
+                  <strong>۰۹۳۵۶۹۵۶۶۳۶</strong> ارسال شود:
                 </p>
 
                 <div class="form-row-2">
@@ -1830,7 +1931,7 @@
                       type="text"
                       id="positionInput"
                       class="form-control"
-                      placeholder="مثلاً: کارشناس استراتژی محتوا"
+                      placeholder="مثلاً: کارشناس سئو و تولید محتوا"
                     />
                   </div>
                 </div>
@@ -1865,7 +1966,7 @@
                     class="btn-green"
                     style="flex: 1"
                   >
-                    📲 ارسال پیامک به ۰۹۳۳۹۴۶۰۳۰۲
+                    📲 ارسال پیامک به ۰۹۳۵۶۹۵۶۶۳۶
                   </a>
                   <button
                     type="button"
@@ -1895,17 +1996,17 @@
                 </div>
 
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=Simaaramide@gmail.com&su=%D8%B4%D8%B1%D9%88%D8%B9%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20-%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=alisdsts1998@gmail.com&su=%D8%B4%D8%B1%D9%88%D8%B9%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20-%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84"
                   target="_blank"
                   rel="noopener"
                   class="email-box-btn"
                 >
-                  Simaaramide@gmail.com
+                  alisdsts1998@gmail.com
                 </a>
 
                 <div style="display: flex; flex-direction: column; gap: 10px">
                   <a
-                    href="https://mail.google.com/mail/?view=cm&fs=1&to=Simaaramide@gmail.com&su=%D8%B4%D8%B1%D9%88%D8%B9%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20-%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=alisdsts1998@gmail.com&su=%D8%B4%D8%B1%D9%88%D8%B9%20%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C%20-%20%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DB%8C%D8%A7%D8%A8%DB%8C%20%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84"
                     target="_blank"
                     rel="noopener"
                     class="btn-white-pill"
@@ -1932,7 +2033,7 @@
           </button>
           <span class="footer-counter" id="slideCounter">۱ / ۹</span>
           <button type="button" class="nav-btn next" id="nextBtn">
-            ادامه: iliya.pay ←
+            ادامه: World Med Tour ←
           </button>
         </footer>
       </section>
@@ -1980,9 +2081,6 @@
         return String(num).replace(/\d/g, (d) => persianDigits[d]);
       }
 
-      // =========================================================================
-      // جابه‌جایی خلاقانه FLIP برای هدر «سیما آرمیده» بین اسلاید ۱ و اسلایدهای ۲–۹
-      // =========================================================================
       function morphHeaderPosition(targetSlideIndex) {
         const shouldExpand = targetSlideIndex > 0;
         if (shouldExpand === isHeaderExpanded) return;
@@ -2036,9 +2134,7 @@
         isHeaderExpanded = shouldExpand;
       }
 
-      // =========================================================================
       // تعلیق بی‌وزن دکمه «شروع همکاری» در فضای باز بالای متن (PC) + برگشت فوری روی موس
-      // =========================================================================
       let floatRafId = null;
       let floatTime = 0;
       let lastFrameTime = null;
@@ -2066,15 +2162,14 @@
               ? heroBrandSlot.getBoundingClientRect()
               : quickNav.getBoundingClientRect();
 
-            // محاسبه فضای خالی امن بالای تب‌ها و متن (بدون برخورد با محتوا)
             const availableDown = Math.max(
               6,
               Math.min(72, upperContentTarget.top - wrapRect.bottom - 10),
             );
             const maxRightDrift = isHeaderExpanded ? 320 : 210;
 
-            const nx = (Math.sin(floatTime * 0.72) + 1) * 0.5; // ۰ تا ۱ به سمت مرکز-راست
-            const ny = (Math.sin(floatTime * 1.15 + 0.8) + 1) * 0.5; // ۰ تا ۱ به سمت پایینِ فضای خالی
+            const nx = (Math.sin(floatTime * 0.72) + 1) * 0.5;
+            const ny = (Math.sin(floatTime * 1.15 + 0.8) + 1) * 0.5;
             const driftX = nx * maxRightDrift;
             const driftY = ny * availableDown - 2;
             const tilt = Math.sin(floatTime * 0.9) * 1.2;
@@ -2083,7 +2178,6 @@
               "background-color 0.2s ease, box-shadow 0.2s ease";
             jumpContactBtn.style.transform = `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
           } else {
-            // حرکت خیلی ظریف و آرام در فضای خودش برای موبایل
             const mX = Math.sin(floatTime * 1.1) * 3.5;
             const mY = Math.sin(floatTime * 1.6) * 2.5 - 1;
             jumpContactBtn.style.transition = "background-color 0.2s ease";
@@ -2106,11 +2200,10 @@
         clearTimeout(undockTimer);
         undockTimer = setTimeout(() => {
           isDockedHome = false;
-          floatTime = 0; // از جای خانه به‌نرمی دوباره معلق شود
+          floatTime = 0;
         }, 700);
       }
 
-      // برخورد موس یا لمس یا فوکوس با دکمه در هر نقطه = برگشت سریع سر جایش
       jumpContactBtn.addEventListener("pointerenter", snapButtonHome);
       jumpContactBtn.addEventListener("focusin", snapButtonHome);
       collabFloatWrap.addEventListener("pointerenter", snapButtonHome);
@@ -2121,9 +2214,6 @@
 
       floatRafId = requestAnimationFrame(updateFloatingButton);
 
-      // =========================================================================
-      // تایمر ۳۰ ثانیه‌ای + شمارش ۱۰ ثانیه‌ای
-      // =========================================================================
       function stopAllIdleTimers() {
         clearTimeout(idleTimer);
         clearInterval(countdownInterval);
@@ -2225,7 +2315,6 @@
           }
         });
 
-      // کشیدن (Swipe) انگشت روی کارت در موبایل برای ورق زدن اسلایدها
       const slideStage = document.getElementById("slideStage");
       let touchStartX = 0;
       let touchStartY = 0;
@@ -2268,25 +2357,36 @@
         else if (e.key === "ArrowRight") goToSlide(currentSlide - 1);
       });
 
-      // کپی ایمیل
-      function handleCopyEmail(btnElement) {
-        navigator.clipboard.writeText("Simaaramide@gmail.com").then(() => {
-          const oldText = btnElement.textContent;
-          btnElement.textContent = "✓ ایمیل کپی شد";
-          setTimeout(() => {
-            btnElement.textContent = oldText;
-          }, 2200);
-        });
+      // کپی ایمیل بدون جابه‌جایی و تغییر سایز دکمه
+      function flashCopiedState(btnElement, successText) {
+        if (btnElement.dataset.copyLock === "1") return;
+        btnElement.dataset.copyLock = "1";
+
+        const originalText = btnElement.textContent;
+        const lockedWidth = btnElement.getBoundingClientRect().width;
+        btnElement.style.width = `${lockedWidth}px`;
+        btnElement.textContent = successText;
+
+        setTimeout(() => {
+          btnElement.textContent = originalText;
+          btnElement.style.width = "";
+          btnElement.dataset.copyLock = "0";
+        }, 2000);
       }
 
-      copyEmailBtn.addEventListener("click", () =>
-        handleCopyEmail(copyEmailBtn),
-      );
-      quickCopyTop.addEventListener("click", () =>
-        handleCopyEmail(quickCopyTop),
-      );
+      copyEmailBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText("alisdsts1998@gmail.com").then(() => {
+          flashCopiedState(copyEmailBtn, "✓ کپی شد");
+        });
+      });
 
-      // ساخت خودکار متن و لینک پیامک (SMS) با ساعت شروع و پایان
+      quickCopyTop.addEventListener("click", () => {
+        navigator.clipboard.writeText("alisdsts1998@gmail.com").then(() => {
+          flashCopiedState(quickCopyTop, "✓ کپی شد");
+        });
+      });
+
+      // ساخت خودکار متن و لینک پیامک (SMS)
       const companyInput = document.getElementById("companyInput");
       const positionInput = document.getElementById("positionInput");
       const timeStartInput = document.getElementById("timeStartInput");
@@ -2294,20 +2394,20 @@
       const smsPreview = document.getElementById("smsPreview");
       const sendSmsLink = document.getElementById("sendSmsLink");
       const copySmsBtn = document.getElementById("copySmsBtn");
-      const SIMA_PHONE = "+989339460302";
+      const ALI_PHONE = "+989356956636";
 
       function getSmsBody() {
         const company = companyInput.value.trim() || "[نام شرکت]";
         const position = positionInput.value.trim() || "[پوزیشن مورد نیاز]";
         const x = timeStartInput.value.trim() || "[ساعت شروع]";
         const y = timeEndInput.value.trim() || "[ساعت پایان]";
-        return `سلام خانم آرمیده، از طرف مجموعه «${company}» جهت شروع همکاری در پوزیشن «${position}» پیام می‌دهم، لطفا از ساعت «${x}» تا «${y}» با من تماس بگیرید.`;
+        return `سلام آقای دوستی، از طرف مجموعه «${company}» جهت شروع همکاری در پوزیشن «${position}» پیام می‌دهم، لطفا از ساعت «${x}» تا «${y}» با من تماس بگیرید.`;
       }
 
       function updateSmsLink() {
         const body = getSmsBody();
         smsPreview.textContent = `متن پیامک: ${body}`;
-        sendSmsLink.href = `sms:${SIMA_PHONE}?body=${encodeURIComponent(body)}`;
+        sendSmsLink.href = `sms:${ALI_PHONE}?body=${encodeURIComponent(body)}`;
       }
 
       [companyInput, positionInput, timeStartInput, timeEndInput].forEach(
@@ -2316,13 +2416,9 @@
       updateSmsLink();
 
       copySmsBtn.addEventListener("click", () => {
-        const fullCopy = `شماره: 09339460302\n${getSmsBody()}`;
+        const fullCopy = `شماره: 09356956636\n${getSmsBody()}`;
         navigator.clipboard.writeText(fullCopy).then(() => {
-          const oldText = copySmsBtn.textContent;
-          copySmsBtn.textContent = "✓ کپی شد";
-          setTimeout(() => {
-            copySmsBtn.textContent = oldText;
-          }, 2200);
+          flashCopiedState(copySmsBtn, "✓ کپی شد");
         });
       });
 
